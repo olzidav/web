@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongolGO — Төслийн танилцуулга</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#1A6B3C;--gl:#2E8B57;--gold:#C9A84C;--dark:#0B1A0F;--dark2:#111F16;
+  --dark3:#162B1C;--muted:#6B8F72;--light:#E8F0EA;--cream:#F4EFE4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:#fff;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 3rem;
+  background:rgba(11,26,15,0.9);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.12);
+}
+.nav-left{display:flex;align-items:center;gap:14px}
+.logo-mark{
+  width:38px;height:38px;background:var(--g);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:900;font-size:21px;color:var(--gold);
+  letter-spacing:-1px;
+}
+.nav-name{font-size:19px;font-weight:600;letter-spacing:.3px}
+.nav-sub{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-badge{
+  border:1px solid rgba(201,168,76,0.3);color:var(--gold);
+  font-size:11px;padding:5px 14px;border-radius:20px;letter-spacing:.5px;
+}
+
+/* SECTIONS */
+.section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:7rem 3rem 4rem;position:relative;overflow:hidden}
+
+/* HERO */
+.hero{
+  background:
+    radial-gradient(ellipse at 15% 60%, rgba(26,107,60,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(201,168,76,0.1) 0%, transparent 45%),
+    var(--dark);
+  flex-direction:column;text-align:center;
+}
+.grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:70px 70px;
+  mask-image:radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+.hero-kicker{
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+  display:flex;align-items:center;gap:12px;justify-content:center;
+}
+.hero-kicker::before,.hero-kicker::after{content:'';width:50px;height:1px;background:var(--gold);opacity:.4}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(4rem,9vw,8.5rem);
+  font-weight:900;line-height:.9;
+  letter-spacing:-2px;
+  margin-bottom:1rem;
+}
+.hero-title .go{color:var(--gold)}
+.hero-desc{
+  font-size:clamp(.95rem,1.6vw,1.2rem);color:var(--muted);
+  margin-bottom:3rem;font-weight:300;max-width:520px;line-height:1.8;
+}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:4rem}
+.pill{
+  font-size:11px;letter-spacing:.5px;
+  border:1px solid rgba(255,255,255,0.1);
+  padding:7px 18px;border-radius:30px;color:rgba(255,255,255,0.6);
+}
+.pill.accent{border-color:rgba(201,168,76,0.35);color:var(--gold)}
+.hero-stats{display:flex;gap:4rem;justify-content:center;flex-wrap:wrap}
+.hstat-num{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--gold);
+  line-height:1;
+}
+.hstat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px}
+.scroll-cue{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,transparent,var(--gold));animation:sc 2s ease-in-out infinite}
+@keyframes sc{0%,100%{opacity:.3;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-cue span{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+
+/* SECTION HEADER */
+.sec-header{text-align:center;margin-bottom:3.5rem}
+.sec-num{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.1}
+.sec-title em{color:var(--gold);font-style:normal}
+.sec-sub{font-size:14px;color:var(--muted);margin-top:.75rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.wrap{max-width:1120px;width:100%;display:flex;flex-direction:column;align-items:center}
+
+/* PROBLEM */
+.sec-problem{background:var(--dark2)}
+.prob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;width:100%}
+.prob-card{
+  padding:2rem;border-radius:18px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  transition:all .35s;position:relative;overflow:hidden;
+}
+.prob-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--g),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:.35s;
+}
+.prob-card:hover{transform:translateY(-5px);border-color:rgba(201,168,76,0.2)}
+.prob-card:hover::before{transform:scaleX(1)}
+.prob-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(255,255,255,0.05);line-height:1;margin-bottom:.5rem}
+.prob-title{font-size:15px;font-weight:600;margin-bottom:.75rem;color:#fff}
+.prob-text{font-size:13px;color:var(--muted);line-height:1.75}
+
+/* FEATURES + PHONE */
+.sec-feat{background:var(--dark3)}
+.feat-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;max-width:1100px;width:100%}
+.feat-left .sec-num{text-align:left}
+.feat-left h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,3rem);font-weight:700;line-height:1.15;margin-bottom:1rem}
+.feat-left p{font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:2.5rem}
+.feat-list{display:flex;flex-direction:column;gap:.6rem}
+.feat-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:1rem 1.1rem;border-radius:14px;
+  background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);
+  cursor:pointer;transition:all .25s;
+}
+.feat-item.on,.feat-item:hover{background:rgba(26,107,60,0.18);border-color:rgba(26,107,60,0.4)}
+.feat-item.on .fi-dot{background:var(--gold);box-shadow:0 0 8px rgba(201,168,76,0.5)}
+.fi-dot{width:7px;height:7px;border-radius:50%;background:var(--g);margin-top:6px;flex-shrink:0;transition:.25s}
+.fi-body strong{font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+.fi-body span{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* PHONE MOCKUP */
+.phone-outer{display:flex;justify-content:center;align-items:center}
+.phone{
+  width:272px;
+  background:linear-gradient(160deg,#1a1a1a,#0d0d0d);
+  border-radius:46px;
+  border:1.5px solid rgba(255,255,255,0.1);
+  padding:13px;
+  box-shadow:
+    0 50px 100px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  transform:rotateY(-10deg) rotateX(4deg) rotate(-1deg);
+  transition:transform .6s cubic-bezier(.23,1,.32,1);
+}
+.phone:hover{transform:rotateY(0) rotateX(0) rotate(0)}
+.phone-notch{
+  width:88px;height:24px;background:#000;border-radius:0 0 16px 16px;
+  margin:0 auto 10px;position:relative;
+}
+.phone-notch::after{
+  content:'';position:absolute;right:20px;top:7px;
+  width:7px;height:7px;border-radius:50%;background:#1c1c1c;
+  box-shadow:0 0 0 2px #2a2a2a;
+}
+.phone-screen{
+  background:#0c1810;border-radius:34px;
+  overflow:hidden;min-height:505px;
+}
+.scr{display:none}
+.scr.on{display:block}
+
+/* MAP SCREEN */
+.map-area{
+  height:205px;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 22px,rgba(26,107,60,0.07) 22px,rgba(26,107,60,0.07) 23px),
+    repeating-linear-gradient(90deg,transparent,transparent 22px,rgba(26,107,60,0.07) 22px,rgba(26,107,60,0.07) 23px),
+    #111d14;
+  position:relative;overflow:hidden;
+}
+.map-road{position:absolute;background:rgba(255,255,255,0.1);border-radius:2px}
+.map-pin{
+  position:absolute;transform:translate(-50%,-100%);
+  animation:pinb 2.2s ease-in-out infinite;
+}
+.map-pin:nth-child(2){animation-delay:.6s}
+.map-pin:nth-child(3){animation-delay:1.2s}
+.map-pin:nth-child(4){animation-delay:1.8s}
+@keyframes pinb{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-112%) scale(1.08)}}
+.pin-body{
+  width:22px;height:22px;border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(0,0,0,0.4);
+}
+.pin-body i{transform:rotate(45deg);font-size:9px;font-style:normal;color:#fff}
+.s-topbar{padding:10px 12px 8px;display:flex;align-items:center;gap:8px}
+.s-logo{
+  width:22px;height:22px;background:var(--g);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:900;font-size:11px;color:var(--gold);flex-shrink:0;
+}
+.s-search{
+  flex:1;background:rgba(255,255,255,0.09);border-radius:8px;
+  padding:6px 10px;font-size:10px;color:rgba(255,255,255,0.5);
+}
+.s-body{padding:0 11px 11px}
+.s-tabs{display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.s-tab{padding:4px 10px;border-radius:10px;font-size:9px;white-space:nowrap;flex-shrink:0;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.5)}
+.s-tab.on{background:var(--g);color:#fff}
+.ai-chip{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(26,107,60,0.25);border:1px solid rgba(26,107,60,0.35);
+  border-radius:10px;padding:8px 10px;margin-bottom:9px;
+}
+.ai-chip-dot{width:22px;height:22px;background:var(--g);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.ai-chip-t strong{font-size:9px;display:block;font-weight:600}
+.ai-chip-t span{font-size:8px;color:var(--muted)}
+.poi{background:rgba(255,255,255,0.05);border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,0.07)}
+.poi-thumb{height:72px;background:linear-gradient(135deg,#1a3d28,#25603d);display:flex;align-items:center;justify-content:center;font-size:1.6rem;position:relative}
+.poi-off{position:absolute;top:5px;right:5px;background:rgba(201,168,76,0.9);color:#000;font-size:7px;font-weight:700;padding:2px 5px;border-radius:3px;letter-spacing:.5px}
+.poi-body{padding:7px 9px}
+.poi-name{font-size:11px;font-weight:600;margin-bottom:2px}
+.poi-meta{font-size:9px;color:var(--muted);display:flex;gap:7px}
+.poi-stars{color:var(--gold)}
+.s-navbar{display:flex;justify-content:space-around;padding:9px 0 5px;border-top:1px solid rgba(255,255,255,0.07)}
+.snb{display:flex;flex-direction:column;align-items:center;gap:2px}
+.snb-icon{font-size:14px}
+.snb small{font-size:7px;color:var(--muted)}
+.snb.on small{color:var(--gl)}
+
+/* AI SCREEN */
+.ai-scr{padding:13px}
+.ai-hdr{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.ai-av{width:30px;height:30px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ai-hname{font-size:11px;font-weight:600}
+.ai-hsub{font-size:9px;color:var(--muted)}
+.bubble{border-radius:11px;padding:8px 10px;font-size:9px;line-height:1.65;margin-bottom:7px}
+.b-bot{background:rgba(26,107,60,0.22);border:1px solid rgba(26,107,60,0.28)}
+.b-usr{background:rgba(255,255,255,0.07);text-align:right}
+.route-box{background:rgba(255,255,255,0.04);border-radius:9px;padding:8px;margin-bottom:7px}
+.r-step{display:flex;align-items:center;gap:6px;padding:3px 0}
+.r-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.r-line{width:1px;height:11px;background:rgba(255,255,255,0.15);margin-left:2px}
+.r-txt{font-size:8.5px;color:rgba(255,255,255,0.8)}
+.ai-note{font-size:8px;color:var(--muted);text-align:center}
+
+/* OFFLINE SCREEN */
+.off-scr{padding:13px}
+.off-banner{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);border-radius:10px;padding:9px 11px;text-align:center;margin-bottom:11px}
+.off-banner strong{font-size:10px;color:var(--gold);display:block;margin-bottom:1px}
+.off-banner span{font-size:8px;color:var(--muted)}
+.off-title{font-size:10px;font-weight:600;margin-bottom:7px}
+.reg-item{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border-radius:9px;padding:7px 9px;margin-bottom:5px}
+.reg-icon{font-size:1rem;width:18px;text-align:center}
+.reg-info{flex:1}
+.reg-name{font-size:10px;font-weight:500}
+.reg-sz{font-size:8px;color:var(--muted)}
+.dl-btn{background:var(--g);border-radius:5px;padding:3px 7px;font-size:8px;font-weight:600;color:#fff;white-space:nowrap}
+.dl-btn.done{background:rgba(26,107,60,0.25);color:var(--muted)}
+
+/* ABOUT */
+.sec-about{background:var(--dark)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;max-width:1100px;width:100%}
+.about-text h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,3rem);font-weight:700;line-height:1.15;margin-bottom:1.5rem}
+.about-text h2 em{color:var(--gold);font-style:normal}
+.about-text p{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:1rem}
+.about-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
+.about-pill{font-size:11px;border:1px solid rgba(255,255,255,0.1);padding:6px 14px;border-radius:20px;color:rgba(255,255,255,0.6)}
+.about-visual{display:flex;flex-direction:column;gap:1rem}
+.av-card{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px;padding:1.5rem;
+  transition:all .3s;
+}
+.av-card:hover{background:rgba(26,107,60,0.1);border-color:rgba(26,107,60,0.3);transform:translateX(6px)}
+.av-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);margin-bottom:.25rem}
+.av-lbl{font-size:12px;font-weight:500;margin-bottom:.25rem}
+.av-sub{font-size:11px;color:var(--muted)}
+
+/* TEAM */
+.sec-team{background:var(--dark2)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.25rem;max-width:1100px;width:100%}
+.team-card{
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:18px;padding:2rem;text-align:center;transition:all .3s;
+}
+.team-card:hover{transform:translateY(-5px);border-color:rgba(201,168,76,0.2)}
+.team-av{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--g),var(--gl));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;
+  margin:0 auto 1rem;color:var(--gold);
+  border:2px solid rgba(201,168,76,0.2);
+}
+.team-name{font-size:15px;font-weight:600;margin-bottom:.25rem}
+.team-role{font-size:11px;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;margin-bottom:.5rem}
+.team-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* CLOSING */
+.sec-close{
+  background:radial-gradient(ellipse at center, rgba(26,107,60,0.28) 0%, var(--dark) 65%);
+  flex-direction:column;text-align:center;
+}
+.close-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:900;line-height:.95;margin-bottom:1.5rem;letter-spacing:-1px}
+.close-title em{color:var(--gold);font-style:normal}
+.close-quote{
+  max-width:680px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.15);
+  border-radius:20px;padding:2.5rem;margin:0 auto 3rem;
+}
+.close-quote p{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.75;color:var(--cream);
+}
+.close-meta{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.cm-item{text-align:center}
+.cm-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold)}
+.cm-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:3px}
+.contact-line{font-size:13px;color:var(--muted)}
+.contact-line a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3)}
+
+/* FOOTER */
+footer{
+  background:rgba(0,0,0,0.6);border-top:1px solid rgba(255,255,255,0.06);
+  padding:1.75rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.f-left{display:flex;align-items:center;gap:10px}
+.f-name{font-weight:600;font-size:14px}
+.f-org{font-size:11px;color:var(--muted);margin-top:2px}
+.f-right{text-align:right;font-size:11px;color:var(--muted);line-height:1.7}
+.f-right .gold{color:var(--gold)}
+
+@media(max-width:800px){
+  .feat-wrap,.about-grid{grid-template-columns:1fr}
+  .phone-outer{display:none}
+  .section{padding:6rem 1.5rem 3rem}
+  nav{padding:.9rem 1.25rem}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <div class="logo-mark">М</div>
+    <div>
+      <div class="nav-name">MongolGO</div>
+      <div class="nav-sub">Ухаалаг аял</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#problem">Асуудал</a>
+      <a href="#features">Функц</a>
+      <a href="#about">Тухай</a>
+      <a href="#team">Баг</a>
+    </div>
+    <div class="nav-badge">Эрдэм Хакатон 2026</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="section hero">
+  <div class="grid-bg"></div>
+  <div class="hero-kicker">Хиймэл оюун ухааны аяллын тавцан</div>
+  <h1 class="hero-title">Mongol<span class="go">GO</span></h1>
+  <p class="hero-desc">Монгол орны аяллыг ухаалаг, хялбар, хүртээмжтэй болгох зорилготой хиймэл оюун ухааны тавцан</p>
+  <div class="hero-pills">
+    <span class="pill accent">Хиймэл оюун маршрут</span>
+    <span class="pill">Интерактив газрын зураг</span>
+    <span class="pill">Интернэтгүй горим</span>
+    <span class="pill">6 хэлний дэмжлэг</span>
+    <span class="pill">Бүх аймаг, сум</span>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hstat-num">854,235</div><div class="hstat-lbl">Гадаад жуулчин (2025)</div></div>
+    <div><div class="hstat-num">21</div><div class="hstat-lbl">Аймаг бүрхэнэ</div></div>
+    <div><div class="hstat-num">10м</div><div class="hstat-lbl">GPS нарийвчлал</div></div>
+    <div><div class="hstat-num">6</div><div class="hstat-lbl">Дэмжих хэл</div></div>
+  </div>
+  <div class="scroll-cue"><span>Үргэлжлүүлэх</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section sec-problem" id="problem">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-num">01 — Асуудал</div>
+      <h2 class="sec-title">Яагаад <em>MongolGO</em> хэрэгтэй вэ?</h2>
+      <p class="sec-sub">Монгол орны аяллын мэдээлэл олон газарт тарсан, нэгдсэн дижитал шийдэл байхгүй байна</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-card">
+        <div class="prob-num">01</div>
+        <div class="prob-title">Гадаадын аппууд хангалтгүй</div>
+        <div class="prob-text">Google Maps, TripAdvisor зэрэг олон улсын тавцанд Монголын нутгийн дурсгалт газар, кэмп, гэр буудлын мэдээлэл ихэнхдээ дутуу эсвэл буруу байдаг. Монгол хэлний дэмжлэг бараг байдаггүй.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-num">02</div>
+        <div class="prob-title">Интернэтгүй газар олон</div>
+        <div class="prob-text">Монгол орны нутаг дэвсгэрийн 70 гаруй хувьд гар утасны дохио сул эсвэл байдаггүй. Жуулчид газрын зураг болон аяллын мэдээлэлгүй болдог.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-num">03</div>
+        <div class="prob-title">Маршрут төлөвлөлт хэцүү</div>
+        <div class="prob-text">Дурсгалт газар, байгалийн бүс, кэмп, ресторан зэрэг мэдээлэл олон эх сурвалжид тарсан. Хугацаа, төсөв, улирлыг харгалзсан ухаалаг маршрут санал болгох систем байхгүй.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-num">04</div>
+        <div class="prob-title">Аяллын зардал тодорхойгүй</div>
+        <div class="prob-text">Гадаад болон дотоод жуулчид аяллын зардал, зай, цаг зэрэг мэдээллийг урьдчилан нэг дор олоход хүндрэлтэй байдаг.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section sec-feat" id="features">
+  <div class="feat-wrap">
+    <div class="feat-left">
+      <div class="sec-num">02 — Үндсэн функц</div>
+      <h2>Гар утасны <em style="color:var(--gold)">аппын боломжууд</em></h2>
+      <p>Хэрэглэгч тухайн байршил дээр дарахад зураг, үнэлгээ, цагийн хуваарь болон ойролцоох үйлчилгээний мэдээллийг нэн даруй авах боломжтой.</p>
+      <div class="feat-list">
+        <div class="feat-item on" onclick="switchScr('map',this)">
+          <div class="fi-dot"></div>
+          <div class="fi-body">
+            <strong>Интерактив газрын зураг</strong>
+            <span>Дурсгалт газар, кэмп, ресторан, бензин станц зэргийг нэг зурагт харна. 10 метрийн нарийвчлалтай.</span>
+          </div>
+        </div>
+        <div class="feat-item" onclick="switchScr('ai',this)">
+          <div class="fi-dot"></div>
+          <div class="fi-body">
+            <strong>Хиймэл оюун ухааны маршрут</strong>
+            <span>Хугацаа, төсөв, сонирхлоо оруулахад автоматаар оновчилсон аяллын маршрут гаргаж өгнө.</span>
+          </div>
+        </div>
+        <div class="feat-item" onclick="switchScr('off',this)">
+          <div class="fi-dot"></div>
+          <div class="fi-body">
+            <strong>Интернэтгүй горим</strong>
+            <span>Интернэтгүй үед ч бүс нутгаа урьдчилан татаж аваад газрын зураг болон маршрутаа ашиглана.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-outer">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+
+          <!-- MAP -->
+          <div class="scr on" id="scr-map">
+            <div class="s-topbar">
+              <div class="s-logo">М</div>
+              <div class="s-search">Байршил хайх...</div>
+            </div>
+            <div class="map-area">
+              <div class="map-road" style="left:18%;top:42%;width:64%;height:2px;transform:rotate(-4deg)"></div>
+              <div class="map-road" style="left:52%;top:8%;width:2px;height:84%"></div>
+              <div class="map-road" style="left:8%;top:62%;width:38%;height:2px;transform:rotate(12deg)"></div>
+              <div class="map-pin" style="left:36%;top:46%"><div class="pin-body" style="background:#1A6B3C"><i>H</i></div></div>
+              <div class="map-pin" style="left:61%;top:28%"><div class="pin-body" style="background:#C9A84C"><i>K</i></div></div>
+              <div class="map-pin" style="left:56%;top:67%"><div class="pin-body" style="background:#8B4513"><i>R</i></div></div>
+              <div class="map-pin" style="left:24%;top:72%"><div class="pin-body" style="background:#1A4A7A"><i>S</i></div></div>
+            </div>
+            <div class="s-body">
+              <div class="s-tabs">
+                <div class="s-tab on">Бүгд</div>
+                <div class="s-tab">Дурсгалт</div>
+                <div class="s-tab">Кэмп</div>
+                <div class="s-tab">Ресторан</div>
+              </div>
+              <div class="ai-chip">
+                <div class="ai-chip-dot">AI</div>
+                <div class="ai-chip-t"><strong>Маршрут бэлэн</strong><span>Хавар · 3 хоног · Хэнтий аймаг</span></div>
+              </div>
+              <div class="poi">
+                <div class="poi-thumb">
+                  <span style="font-size:1.8rem">*</span>
+                  <div class="poi-off">OFFLINE</div>
+                </div>
+                <div class="poi-body">
+                  <div class="poi-name">Тэрэлж байгалийн цогцолбор</div>
+                  <div class="poi-meta"><span class="poi-stars">4.9</span><span>2.3 км</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="s-navbar">
+              <div class="snb on"><div class="snb-icon">M</div><small>Зураг</small></div>
+              <div class="snb"><div class="snb-icon">S</div><small>Хайх</small></div>
+              <div class="snb"><div class="snb-icon">AI</div><small>Маршрут</small></div>
+              <div class="snb"><div class="snb-icon">P</div><small>Хадгалсан</small></div>
+            </div>
+          </div>
+
+          <!-- AI -->
+          <div class="scr" id="scr-ai">
+            <div class="ai-scr">
+              <div class="ai-hdr">
+                <div class="ai-av">AI</div>
+                <div><div class="ai-hname">Аяллын туслагч</div><div class="ai-hsub">Монгол хэлээр ярилцана</div></div>
+              </div>
+              <div class="bubble b-bot">Та хэдэн хоног, ямар бүс нутгаар аялахыг хүсч байна вэ?</div>
+              <div class="bubble b-usr">Хэнтий аймгаар 3 хоног, төсөв 150,000 тг</div>
+              <div class="bubble b-bot">Таны төсөв болон хугацаанд тохирсон маршрут:</div>
+              <div class="route-box">
+                <div class="r-step"><div class="r-dot"></div><div class="r-txt">1-р өдөр — Тэрэлж, Арьяабал хийд</div></div>
+                <div class="r-line" style="margin-left:2px"></div>
+                <div class="r-step"><div class="r-dot"></div><div class="r-txt">2-р өдөр — Хан Хэнтий, Кэмп</div></div>
+                <div class="r-line" style="margin-left:2px"></div>
+                <div class="r-step"><div class="r-dot"></div><div class="r-txt">3-р өдөр — Биндэр, Балдан Брэйбун</div></div>
+              </div>
+              <div class="ai-note">Нийт зардал: 142,000 тг · 3 хоног</div>
+            </div>
+          </div>
+
+          <!-- OFFLINE -->
+          <div class="scr" id="scr-off">
+            <div class="off-scr">
+              <div class="off-banner">
+                <strong>Интернэтгүй горим</strong>
+                <span>Дохиогүй газарт ч бүрэн ажиллана</span>
+              </div>
+              <div class="off-title">Татаж авах бүс нутаг</div>
+              <div class="reg-item">
+                <div class="reg-icon">UB</div>
+                <div class="reg-info"><div class="reg-name">Улаанбаатар хот</div><div class="reg-sz">120MB · zoom 12–18</div></div>
+                <div class="dl-btn done">Бэлэн</div>
+              </div>
+              <div class="reg-item">
+                <div class="reg-icon">HV</div>
+                <div class="reg-info"><div class="reg-name">Хөвсгөл аймаг</div><div class="reg-sz">95MB · zoom 10–16</div></div>
+                <div class="dl-btn">Татах</div>
+              </div>
+              <div class="reg-item">
+                <div class="reg-icon">HN</div>
+                <div class="reg-info"><div class="reg-name">Хэнтий аймаг</div><div class="reg-sz">80MB · zoom 10–16</div></div>
+                <div class="dl-btn">Татах</div>
+              </div>
+              <div class="reg-item">
+                <div class="reg-icon">MN</div>
+                <div class="reg-info"><div class="reg-name">Бүх Монгол</div><div class="reg-sz">450MB · zoom 0–12</div></div>
+                <div class="dl-btn">15,000 тг</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section sec-about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="sec-num">03 — Тухай</div>
+      <h2>Монгол орны аяллыг <em>дахин тодорхойлно</em></h2>
+      <p>МонголГО нь Монгол орны бүх аймаг, сум, суурин газрын дурсгалт газар, байгалийн үзэсгэлэнт бүс, аяллын кэмп, гэр буудал, ресторан болон шаардлагатай үйлчилгээний мэдээллийг нэгтгэсэн нэгдсэн тавцан юм.</p>
+      <p>Хэрэглэгч тухайн байршил дээр дарахад зураг, үнэлгээ, цагийн хуваарь болон ойролцоох бусад үйлчилгээний мэдээллийг нэн даруй авах боломжтой.</p>
+      <p>Хиймэл оюун ухааны маршрут санал болгох систем нь хэрэглэгчийн хугацаа, сонирхол, төсөв болон улирлыг харгалзан оновчилсон маршрутыг автоматаар гаргаж өгнө.</p>
+      <div class="about-pills">
+        <span class="about-pill">Түүх, соёлын дурсгал</span>
+        <span class="about-pill">Байгалийн үзэсгэлэнт бүс</span>
+        <span class="about-pill">Аяллын кэмп</span>
+        <span class="about-pill">Гэр буудал</span>
+        <span class="about-pill">Ресторан, цайны газар</span>
+        <span class="about-pill">Зэрлэг амьтан харах цэг</span>
+        <span class="about-pill">Бензин станц</span>
+        <span class="about-pill">Эмнэлэг, зах зээл</span>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="av-card">
+        <div class="av-num">854,235</div>
+        <div class="av-lbl">Гадаад жуулчин</div>
+        <div class="av-sub">2025 онд Монгол орноор аялсан гадаадын иргэний тоо</div>
+      </div>
+      <div class="av-card">
+        <div class="av-num">3.2M+</div>
+        <div class="av-lbl">Дотоод жуулчин</div>
+        <div class="av-sub">Жил бүр дотооддоо аялдаг монгол иргэдийн тоо</div>
+      </div>
+      <div class="av-card">
+        <div class="av-num">3.2%</div>
+        <div class="av-lbl">ДНБ-д эзлэх хувь</div>
+        <div class="av-sub">Аяллын салбарын дотоодын нийт бүтээгдэхүүнд оруулах хувь нэмэр</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section sec-team" id="team">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-num">04 — Баг</div>
+      <h2 class="sec-title">Төслийн <em>баг</em></h2>
+      <p class="sec-sub">Математик тоон технологийн хүрээлэнгийн судлаачдаас бүрдсэн баг</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-av">Х</div>
+        <div class="team-name">Ч.Өлзийдаваа</div>
+        <div class="team-role">Апп хөгжүүлэгч</div>
+        <div class="team-desc">ЭША · Математик тоон технологийн хүрээлэн · Судлаач</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">Х</div>
+        <div class="team-name">Н.Хишигжаргал</div>
+        <div class="team-role">Вэб хөгжүүлэгч</div>
+        <div class="team-desc">ЭШТуА · Математик тоон технологийн хүрээлэн · Судлаач</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">Б</div>
+        <div class="team-name">Н.Баатар</div>
+        <div class="team-role">Хиймэл оюун ухаан</div>
+        <div class="team-desc">ЭША · Математик тоон технологийн хүрээлэн · Судлаач</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">Б</div>
+        <div class="team-name">Н.Билгүүтэй</div>
+        <div class="team-role">Хиймэл оюун ухаан</div>
+        <div class="team-desc">ЭША · Математик тоон технологийн хүрээлэн · Судлаач</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">Т</div>
+        <div class="team-name">М.Тэмүүлэн</div>
+        <div class="team-role">Апп хөгжүүлэгч</div>
+        <div class="team-desc">ЭША · Математик тоон технологийн хүрээлэн · Судлаач</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="section sec-close">
+  <div class="close-title">Монгол орны аяллыг<br><em>ухаалаг болгоно</em></div>
+  <div class="close-quote">
+    <p>MongolGO нь Монгол орны бүх аймаг, сум, суурин газрын дурсгалт газар, байгалийн үзэсгэлэнт бүс, кэмп, ресторан, зочид буудал зэрэг байршлын мэдээллийг нэгтгэн, хиймэл оюун ухааны маршрут болон интернэтгүй горимтой, 6 хэлний дэмжлэгтэй, жилд 854,235 гаруй гадаад болон сая гаруй дотоод жуулчдад үйлчлэх боломжтой ухаалаг аяллын тавцан юм.</p>
+   <div class="close-meta"></div>
+  <div class="contact-line">Холбоо барих: <a href="mailto:mtthteam@gmail.com">mtthteam@gmail.com</a></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-left">
+    <div class="logo-mark" style="width:30px;height:30px;font-size:15px">М</div>
+    <div>
+      <div class="f-name">MongolGO</div>
+      <div class="f-org">Математик тоон технологийн хүрээлэн (МТТХ)</div>
+    </div>
+  </div>
+  <div class="f-right">
+   
+    <div class="gold">mtthteam@gmail.com</div>
+  </div>
+</footer>
+
+<script>
+function switchScr(id, el) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
+  document.getElementById('scr-' + id).classList.add('on');
+  document.querySelectorAll('.feat-item').forEach(f => f.classList.remove('on'));
+  el.classList.add('on');
+}
+</script>
+</body>
+</html>
